@@ -64,3 +64,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 **Tasks for the planning agent**
 
 - [x] Bump Limine to v12.11.2 (not 12.11.1), verify the tarball signature and re-run the QEMU/OVMF smoke — 12.11.2 fixes a UEFI boot hang on machines with a headless GPU that affects every release since 12.9.4, and the Makefile is still on 12.9.0. Label: `[AGENT][LOCAL]` · Priority: P2 · https://github.com/Limine-Bootloader/Limine/releases/tag/v12.11.2 (synced to BUILD_PLAN: retargeted existing row)
+
+## 2026-11-29
+
+**News and updates**
+
+- Limine [12.11.3](https://github.com/Limine-Bootloader/Limine/releases/tag/v12.11.3) (Nov 28) fixes chainloading on UEFI firmware that rejects the memory-mapped device path Limine hands to a chainloaded image (e.g. the ThinkPad T430, where every `efi` entry failed with `efi: LoadImage failure`): it now retries with the image's full device path unless the refusal was on Secure Boot grounds. JanusBoot's limine_gen.py writes every non-Linux entry as `protocol: efi_chainload`, which [CONFIG.md](https://raw.githubusercontent.com/limine-bootloader/limine/v12.11.3/CONFIG.md) defines as an alias of `efi`, so every Windows/rEFInd-style chainload entry would fail on such firmware. The Makefile still pins 12.9.0, so the open bump row now targets 12.11.3 (which also carries 12.11.2's headless-GPU hang fix). [ChangeLog](https://raw.githubusercontent.com/limine-bootloader/limine/v12.11.3/ChangeLog)
+
+**Tasks for the planning agent**
+
+- [x] Bump Limine to v12.11.3 (not 12.11.2), verify the tarball signature and re-run the QEMU/OVMF smoke with an `efi_chainload` entry — 12.11.3 fixes `efi`/`efi_chainload` entries failing with LoadImage on firmware like the ThinkPad T430's, every chainload entry JanusBoot generates uses that protocol, and the Makefile is still on 12.9.0. Label: `[AGENT][LOCAL]` · Priority: P2 · https://github.com/Limine-Bootloader/Limine/releases/tag/v12.11.3 (synced to BUILD_PLAN: lane row retargeted)
